@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЭкоСтиль · натяжные потолки в Ульяновске</title>
+<meta name="description" content="Натяжные потолки в Ульяновске: три пакета с ценой за м², полотно и монтаж в цене, замер и смета до начала работ, аккуратно и без мусора.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ЭкоСтиль">
+<meta property="og:title" content="ЭкоСтиль · натяжные потолки в Ульяновске">
+<meta property="og:description" content="Было: старый потолок с трещинами и проводами. Стало: ровный натяжной потолок за один день. Три пакета от 200 ₽/м².">
+<meta property="og:url" content="https://sita-studio.github.io/ekostil-demo/">
+<meta property="og:image" content="https://sita-studio.github.io/ekostil-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%232b2825%27/%3E%3Crect x=%2716%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%23b04f16%27/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/wixmadefordisplay-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="vibe.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"ЭкоСтиль","description":"Натяжные потолки в Ульяновске: три пакета с ценой за м², полотно и монтаж в цене, замер и смета до начала работ.","url":"https://sita-studio.github.io/ekostil-demo/","image":"https://sita-studio.github.io/ekostil-demo/assets/og.jpg","telephone":"+79677718818","address":{"@type":"PostalAddress","streetAddress":"ул. Розы Люксембург, 30А","addressLocality":"Ульяновск","addressCountry":"RU"},"areaServed":"Ульяновск","priceRange":"от 200 ₽ / м²"}
+</script>
+<style>
+  /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
+  .v-page {
+    --v-canvas: #f2eee6; --v-surface: #fbf9f4;
+    --v-ink: #1c1a17; --v-ink-soft: #6b665d;
+    --v-accent: #b04f16; --v-accent-ink: #fff4ea;
+    --v-font-display: "Wix Madefor Display", "Segoe UI", system-ui, sans-serif;
+    --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 28 26 23;
+    --v-radius: 8px;
+    --dark: #2b2825;
+    --line: rgb(146 140 130 / .7);
+    --dx: 42%; --dxv: 42vw;
+    --hx: 42%; --hxv: 42vw; --hxn: 42;
+  }
+  /* тёмная сторона «Было»: свои чернила и цвет, оба переопределяем */
+  .dark { --v-ink: #f1ece3; --v-ink-soft: #b3aca0; --v-surface: #37332e; color: var(--v-ink); background: var(--dark); }
+  .v-page .v-display { font-weight: 700; }
+  .v-page .v-label { font-weight: 500; }
+  .v-page .v-btn { font-size: var(--v-t-base); }
+
+  /* ---- хром: делитель и есть шапка ---------------------------------------- */
+  /* три fixed-элемента на одной координате --dx: линия смешивается с фоном (difference),
+     подписи «Было / Стало» с явными цветами под свою сторону, точки прогресса кликабельные якоря */
+  .chrome__line, .chrome__labels, .chrome__ticks { position: fixed; top: 0; left: var(--dx); z-index: 30; }
+  .chrome__line { height: 100svh; width: 1px; margin-left: -0.5px; background: #928c82; mix-blend-mode: difference; pointer-events: none; }
+  .chrome__labels { top: 1.1rem; transform: translateX(-50%); display: flex; gap: 1.6rem; white-space: nowrap; pointer-events: none;
+    font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; transition: opacity .3s var(--v-ease-out); }
+  .chrome__labels span { width: 4.2rem; }
+  .chrome__labels span:first-child { text-align: right; color: #f1ece3; text-shadow: 0 1px 3px rgb(0 0 0 / .45); }
+  .chrome__labels span:last-child { color: #1c1a17; }
+  .chrome__ticks { top: 2.7rem; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0; transition: opacity .3s var(--v-ease-out); }
+  .chrome__ticks a { position: relative; display: block; width: 24px; height: 22px; }
+  .chrome__ticks a::before { content: ""; position: absolute; left: 9px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgb(146 140 130 / .55); box-shadow: 0 0 0 2px rgb(242 238 230 / .35);
+    transition: background-color .3s var(--v-ease-out), transform .3s var(--v-ease-out); }
+  .chrome__ticks a.is-on::before { background: var(--v-accent); }
+  .chrome__ticks a.is-now::before { transform: scale(1.35); }
+  .chrome__ticks a::after { content: attr(data-t); position: absolute; left: 1.6rem; top: 50%; transform: translateY(-50%) translateX(-4px); white-space: nowrap;
+    font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #1c1a17;
+    opacity: 0; transition: opacity .16s var(--v-ease-out), transform .16s var(--v-ease-out); pointer-events: none; }
+  .chrome__ticks a:focus-visible::after { opacity: 1; transform: translateY(-50%); }
+  @media (hover: hover) and (pointer: fine) { .chrome__ticks a:hover::after { opacity: 1; transform: translateY(-50%); } }
+  .chrome__ticks.is-edge, .chrome__labels.is-edge { opacity: 0; pointer-events: none; }
+  .sticky-cta { display: none; }
+  @media (max-width: 860px) {
+    .chrome__line, .chrome__labels, .chrome__ticks { display: none; }
+    /* на телефоне вместо точек липкая кнопка: появляется после hero, уходит в финале */
+    .sticky-cta { display: block; position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 35; transform: translateX(-50%);
+      transition: opacity .3s var(--v-ease-out), transform .3s var(--v-ease-out); }
+    .sticky-cta .v-btn { box-shadow: var(--v-e2); }
+    .sticky-cta.is-hidden { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+  }
+
+  /* ---- hero В: параллакс из настоящих кадров – «стало» накрывает «было» -- */
+  /* задний слой – комната «было» на 120% ширины, уходит вдаль; средний – «стало» карточкой
+     16:10 у правого края, обгоняет фон и закрывает старый потолок; передний – коридор «стало»
+     карточкой 3:4 внизу справа. Оффер слева на скриме-углу в цвете «Было», светлые чернила */
+  .hero__back { position: absolute; inset: 0; overflow: hidden; }
+  .hero__back img { width: 120%; height: 100%; object-fit: cover; max-width: none; }
+  .hero__back::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgb(43 40 37 / .45); }
+  .hero__mid { position: absolute; z-index: 1; right: 4%; top: 60%; width: 56%; aspect-ratio: 16 / 10;
+    transform: translateY(-50%); border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e2); }
+  .hero__mid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__front { position: absolute; z-index: 2; right: var(--v-gutter); bottom: clamp(1.5rem, 5vh, 3.5rem); width: 22%; aspect-ratio: 3 / 4;
+    border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e2); }
+  .hero__front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .v-scrim--lead { background: radial-gradient(120% 90% at 0% 100%, rgb(43 40 37 / .84) 0%, rgb(43 40 37 / .52) 38%, transparent 70%); }
+  .hero__offer.v-copy { z-index: 3; max-width: min(44rem, 46vw); }
+  .hero__inner { display: flex; flex-direction: column; gap: var(--v-5); }
+  .hero__title { font-size: clamp(2.4rem, 1.1rem + 3vw, 4.6rem); line-height: .98; text-wrap: pretty; color: #f1ece3; }
+  .hero__lede { max-width: 38ch; color: #d8d2c6; }
+  .hero__cta { margin-top: var(--v-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); }
+  .hero__hint { font-size: var(--v-t-sm); color: #b3aca0; max-width: 30ch; }
+  @media (max-width: 860px) {
+    /* два слоя: фон «было» + «стало» на всю ширину, оффер внизу на полосе-скриме */
+    .hero__back img { width: 100%; }
+    .hero__mid { left: 0; right: 0; top: 0; bottom: 0; width: auto; aspect-ratio: auto; transform: none; border-radius: 0; box-shadow: none; }
+    .hero__front { display: none; }
+    .hero .v-scrim--lead { background: linear-gradient(to top, rgb(43 40 37 / .9) 0%, rgb(43 40 37 / .55) 38%, transparent 68%); }
+    .hero__offer.v-copy { top: auto; left: var(--v-gutter); right: var(--v-gutter); bottom: clamp(1.75rem, 4svh, 2.75rem); max-width: none; }
+    .hero__inner { gap: var(--v-4); max-width: none; }
+    .hero__title { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.25rem); line-height: 1.02; }
+    .hero__lede { font-size: var(--v-t-base); max-width: 36ch; }
+    .hero__cta { margin-top: var(--v-2); flex-direction: column; align-items: flex-start; gap: var(--v-3); }
+  }
+
+  /* ---- пары «без нас / с нами» ------------------------------------------- */
+  /* обе стороны начинаются на одной высоте (align-items: start); у пар с короткой тёмной
+     стороной она липнет к верху экрана и едет рядом с решением (pair--sticky) */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair__side { display: flex; align-items: start; }
+  .pair__inner { width: 100%; max-width: 38rem; padding: var(--v-section) var(--v-gutter); display: flex; flex-direction: column; gap: var(--v-5); }
+  .pair__side--before .pair__inner { margin-left: auto; padding-right: calc(var(--v-gutter) + 2.5rem); }
+  .pair__side--after .pair__inner { padding-left: calc(var(--v-gutter) + 2.5rem); }
+  .pair--sticky .pair__side--before .pair__inner { position: sticky; top: 0; }
+  .pair__inner .v-label { margin-bottom: calc(var(--v-3) * -1); }
+  .pair__inner .v-body { color: var(--v-ink-soft); }
+  .pair__inner .v-body b { color: var(--v-ink); font-weight: 600; }
+  .pair__fig { position: relative; border-radius: var(--v-radius); overflow: hidden; margin-top: var(--v-4); box-shadow: var(--v-e1); }
+  .pair__fig--tall { aspect-ratio: 3 / 4; }
+  .pair__fig--wide { aspect-ratio: 16 / 10; }
+  .pair__fig--box { aspect-ratio: 4 / 5; }
+  .pair__fig img { width: 100%; height: 100%; object-fit: cover; }
+  .pair__fig figcaption { position: absolute; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); z-index: 1; font-size: var(--v-t-sm); letter-spacing: .01em; color: #f1ece3; text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
+  .pair__fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgb(20 22 26 / .72), transparent); pointer-events: none; }
+  .pair__big { font-family: var(--v-font-display); font-weight: 700; font-size: clamp(6rem, 16vw, 15rem); line-height: .85; letter-spacing: -.05em;
+    color: color-mix(in oklab, var(--v-ink) 12%, transparent); margin-bottom: calc(var(--v-5) * -1); user-select: none; }
+  .rows { display: flex; flex-direction: column; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; column-gap: var(--v-6); row-gap: var(--v-1); padding: var(--v-4) 0; border-top: 1px solid var(--v-hair); align-items: baseline; }
+  .rows li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .rows h3 { grid-column: 1; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); letter-spacing: var(--v-track-normal); line-height: 1.15; }
+  .rows p { grid-column: 1; color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  .rows .term { grid-column: 1; font-size: var(--v-t-sm); color: var(--v-ink); }
+  .rows .price { grid-column: 2; grid-row: 1 / span 3; align-self: start; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); white-space: nowrap; text-align: right; }
+  .rows .num { font-family: var(--v-font-display); font-weight: 600; color: var(--v-ink-soft); margin-right: .5em; }
+  .pair__note { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 44ch; }
+  .pair__note b { color: var(--v-ink); font-weight: 600; }
+  .example { padding: var(--v-5); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: var(--v-e1), var(--v-edge); display: flex; flex-direction: column; gap: var(--v-2); }
+  .example__title { font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); font-weight: 500; }
+  .example__text { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); line-height: 1.3; letter-spacing: var(--v-track-normal); text-wrap: pretty; }
+  .example .pair__note { max-width: none; }
+  @media (max-width: 860px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair__side--before .pair__inner { margin-left: 0; padding-right: var(--v-gutter); }
+    .pair__side--after .pair__inner { padding-left: var(--v-gutter); }
+    .pair--sticky .pair__side--before .pair__inner { position: static; }
+    .pair__inner { max-width: none; gap: var(--v-4); }
+    .pair__fig--tall { aspect-ratio: 4 / 5; }
+    .pair__big { font-size: clamp(5rem, 28vw, 8rem); }
+    .rows .price { grid-column: 1; grid-row: auto; text-align: left; font-size: var(--v-t-base); }
+  }
+
+  /* ---- цены: слева кухня «до» на всю высоту (липнет), справа цены и сроки -- */
+  .prices__photo { position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; }
+  .prices__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .prices__photo::after { content: ""; position: absolute; inset: 0; background: rgb(43 40 37 / .28); }
+  .prices__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgb(43 40 37 / .92) 0%, rgb(43 40 37 / .6) 34%, transparent 62%); }
+  .prices__copy { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; margin-left: auto; max-width: 38rem; padding: 0 calc(var(--v-gutter) + 2.5rem) clamp(3rem, 11vh, 7rem) var(--v-gutter); display: flex; flex-direction: column; gap: var(--v-4); }
+  .prices__copy .v-body { color: var(--v-ink-soft); }
+  @media (max-width: 860px) {
+    .prices__photo { position: relative; height: 62svh; }
+    .prices__copy { max-width: none; padding: 0 var(--v-gutter) var(--v-6); }
+  }
+
+  /* ---- финал: коллапс ------------------------------------------------------ */
+  .fin { --q: clamp(0, calc((var(--v-p, 0) - .12) / .6), 1); }
+  .fin__before { position: absolute; inset: 0; }
+  .fin__after { position: absolute; inset: 0; z-index: 2; clip-path: inset(0 0 0 calc((1 - var(--q)) * 50%)); background: var(--v-canvas); }
+  .fin__after::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((1 - var(--q)) * 50%); width: 1px; background: var(--line); z-index: 4; }
+  .fin__img { position: absolute; inset: 0; }
+  .fin__img img { width: 100%; height: 100%; object-fit: cover; }
+  .fin__before .fin__img::after { content: ""; position: absolute; inset: 0; background: rgb(43 40 37 / .5); }
+  .fin__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .fin__before .fin__scrim { background: linear-gradient(to top, rgb(43 40 37 / .9) 0%, rgb(43 40 37 / .55) 34%, transparent 64%); }
+  .fin__after .fin__scrim { width: 100vw; transform: translateX(calc((1 - var(--q)) * 50vw));
+    background: linear-gradient(to right, rgb(242 238 230 / .96) 0%, rgb(242 238 230 / .86) 30%, rgb(242 238 230 / .45) 55%, transparent 80%),
+                linear-gradient(to top, rgb(242 238 230 / .9) 0%, rgb(242 238 230 / .4) 24%, transparent 48%); }
+  .fin__copy { position: absolute; z-index: 3; left: var(--v-gutter); bottom: clamp(6rem, 16vh, 10rem); max-width: min(34rem, 40vw); }
+  .fin__after .fin__copy { left: 0; padding-left: var(--v-gutter); width: min(40rem, 46vw); max-width: none; transform: translateX(calc((1 - var(--q)) * 50vw)); }
+  .fin__copy .v-lede { margin-top: var(--v-4); max-width: 30ch; }
+  .fin__copy .v-btn { margin-top: var(--v-6); }
+  .fin__meta { margin-top: var(--v-5); display: flex; flex-direction: column; gap: var(--v-1); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .fin__tel { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); color: var(--v-ink); }
+  .fin__msg { display: flex; flex-wrap: wrap; gap: var(--v-4); }
+  .fin__msg a { display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); font-weight: 500; }
+  .foot { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100vw; padding: var(--v-4) var(--v-gutter); display: flex; justify-content: space-between; gap: var(--v-4); flex-wrap: wrap;
+    border-top: 1px solid var(--v-hair); font-size: var(--v-t-sm); color: var(--v-ink-soft); transform: translateX(calc((1 - var(--q)) * 50vw)); }
+  @media (max-width: 860px) {
+    .fin__after { clip-path: inset(calc((1 - var(--q)) * 50%) 0 0 0); }
+    .fin__after::before { top: calc((1 - var(--q)) * 50%); left: 0; right: 0; bottom: auto; width: auto; height: 1px; }
+    .fin__before .fin__img { inset: 0 0 auto 0; height: 60%; }
+    .fin__before .fin__scrim { background: linear-gradient(to bottom, rgb(43 40 37 / .9) 0%, rgb(43 40 37 / .6) 36%, transparent 66%); }
+    .fin__after .fin__scrim { width: auto; transform: none; background: linear-gradient(to top, rgb(242 238 230 / .97) 0%, rgb(242 238 230 / .8) 40%, rgb(242 238 230 / .25) 70%, transparent 100%); }
+    .fin__copy { left: var(--v-gutter); right: var(--v-gutter); max-width: none; bottom: auto; top: clamp(3.6rem, 8svh, 5rem); }
+    .fin__after .fin__copy { top: auto; bottom: 5rem; left: var(--v-gutter); width: auto; padding-left: 0; transform: none; }
+    .fin__copy .v-lede { margin-top: var(--v-3); font-size: var(--v-t-base); }
+    .fin__copy .v-btn { margin-top: var(--v-5); }
+    .fin__meta { margin-top: var(--v-4); flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--v-5); }
+    .fin__meta > span { width: 100%; }
+    .foot { transform: none; padding: var(--v-3) var(--v-gutter); gap: var(--v-1) var(--v-4); }
+    .foot__more { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="v-page">
+
+  <span class="chrome__line" aria-hidden="true"></span>
+  <div class="chrome__labels" aria-hidden="true"><span>Было</span><span>Стало</span></div>
+  <nav class="chrome__ticks" aria-label="Разделы страницы">
+    <a href="#hero" data-t="Было и стало" aria-label="Было и стало"></a>
+    <a href="#zamer" data-t="Замер и смета" aria-label="Замер и смета"></a>
+    <a href="#cena" data-t="Цена в договоре" aria-label="Цена в договоре"></a>
+    <a href="#montazh" data-t="Чистый монтаж" aria-label="Чистый монтаж"></a>
+    <a href="#pakety" data-t="Пакеты и цены" aria-label="Пакеты и цены"></a>
+    <a href="#raschet" data-t="Рассчитать" aria-label="Рассчитать потолок"></a>
+  </nav>
+  <div class="sticky-cta is-hidden"><a class="v-btn" href="https://wa.me/79677718818">Рассчитать потолок</a></div>
+
+  <main>
+
+    <!-- 1 · ОФФЕР НА ПОЛНОМ ЭКРАНЕ (вариант В): три слоя параллакса – «стало» накрывает «было»,
+         оффер слева на скриме-углу, кнопка под лидом -->
+    <section class="hero" id="hero" data-v-act="pin" data-v-span="2.6" aria-label="Натяжные потолки: было и стало">
+      <div data-v-stage>
+        <div class="hero__back" aria-hidden="true">
+          <img src="assets/room-before.webp" srcset="assets/room-before-800.webp 800w, assets/room-before-1200.webp 1200w, assets/room-before.webp 1920w" sizes="120vw" alt="" width="1920" height="1067" fetchpriority="high" data-v-parallax="-0.8">
+        </div>
+        <div class="hero__mid">
+          <img src="assets/room-after.webp" srcset="assets/room-after-800.webp 800w, assets/room-after-1200.webp 1200w, assets/room-after.webp 1920w" sizes="56vw" alt="Комната после монтажа: ровный матовый натяжной потолок со светильниками" width="1920" height="1067" decoding="async" data-v-parallax="-0.35">
+        </div>
+        <div class="hero__front">
+          <img src="assets/hall-after.webp" srcset="assets/hall-after-800.webp 800w, assets/hall-after.webp 1200w" sizes="22vw" alt="Коридор после монтажа: натяжной потолок на всю длину" width="1200" height="1589" decoding="async" data-v-parallax="0.2">
+        </div>
+        <div class="v-scrim v-scrim--lead" aria-hidden="true"></div>
+        <div class="v-copy v-copy--lead hero__offer" data-v-cue="0 1 0 0" data-v-rise="0">
+          <div class="hero__inner" data-v-in data-v-stagger="80">
+            <h1 class="v-display v-display--xl hero__title">Натяжные потолки в Ульяновске – цена не растёт после замера</h1>
+            <p class="v-lede hero__lede">Три пакета от 200 ₽/м², полотно и монтаж в цене. Замер и смета до начала работ, монтаж за один день.</p>
+            <div class="hero__cta">
+              <a class="v-btn" href="https://wa.me/79677718818">Рассчитать потолок</a>
+              <p class="hero__hint">Напишите в WhatsApp – посчитаем по вашей комнате.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · ЦЕНА БЕЗДЕЙСТВИЯ / ПОВОРОТ: «доплаты после замера» / замер и смета до начала работ -->
+    <section class="pair" id="zamer" data-v-act="flow" aria-label="Замер и смета">
+      <div class="pair__side pair__side--before dark">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <span class="v-label">Без нас</span>
+          <h2 class="v-display v-display--md">«После замера цена выросла вдвое»</h2>
+          <p class="v-body">По телефону «от 200 рублей», а после замера выясняется: то не входит, это за доплату, за углы и обвод трубы – отдельно. Итоговая цифра не похожа на ту, с которой всё начиналось.</p>
+          <figure class="pair__fig pair__fig--tall" data-v-reveal="up" data-v-reveal-at="0.18 0.48">
+            <img src="assets/hall-before.webp" srcset="assets/hall-before-800.webp 800w, assets/hall-before.webp 1200w" sizes="(max-width: 860px) 100vw, 34rem" alt="Коридор до монтажа: старый потолок с трещинами и пятнами, провод под люстру" width="1200" height="1589" loading="lazy" decoding="async">
+            <figcaption>Коридор до монтажа</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="pair__side pair__side--after">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <span class="v-label">С нами</span>
+          <h2 class="v-display v-display--md">Замер и смета до начала работ</h2>
+          <p class="v-body">Приезжаем на замер, считаем комнату и называем цену пакета <b>до начала работ</b>. В смете видно, что входит: полотно, багет, монтаж, обвод трубы, установка светильников.</p>
+          <figure class="pair__fig pair__fig--tall" data-v-reveal="up" data-v-reveal-at="0.22 0.52">
+            <img src="assets/hall-after.webp" srcset="assets/hall-after-800.webp 800w, assets/hall-after.webp 1200w" sizes="(max-width: 860px) 100vw, 34rem" alt="Тот же коридор после монтажа: ровный натяжной потолок на всю длину" width="1200" height="1589" loading="lazy" decoding="async">
+            <figcaption>Тот же коридор после монтажа</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · ДОКАЗАТЕЛЬСТВО: непонятно, что входит / три пакета, всё в цене -->
+    <section class="pair pair--sticky" id="cena" data-v-act="flow" aria-label="Что входит в цену">
+      <div class="pair__side pair__side--before dark">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <div class="pair__big" aria-hidden="true">1 ₽</div>
+          <h2 class="v-display v-display--md">Прайс, в котором ничего не понятно</h2>
+          <p class="v-body">Позиции по 1 ₽ «за услугу», а сколько выйдет комната – непонятно. Составлять картину по кускам приходится вам.</p>
+        </div>
+      </div>
+      <div class="pair__side pair__side--after">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--md">Три пакета, всё в цене</h2>
+          <p class="v-body">Выбираете пакет – и цена за м² уже включает полотно, профиль и работу. Что входит в каждый пакет, показываем в смете до начала работ:</p>
+          <ul class="rows">
+            <li><h3><span class="num">1</span>Эконом</h3><p>Классическое полотно, багет, монтаж</p><span class="price v-nums">200 ₽ / м²</span></li>
+            <li><h3><span class="num">2</span>Стандарт</h3><p>Полотно повыше классом, шире выбор фактур</p><span class="price v-nums">290 ₽ / м²</span></li>
+            <li><h3><span class="num">3</span>Премиум</h3><p>Премиальные фактуры, теневой профиль</p><span class="price v-nums">390 ₽ / м²</span></li>
+          </ul>
+          <figure class="pair__fig pair__fig--box">
+            <img src="assets/materials.webp" srcset="assets/materials-800.webp 800w, assets/materials.webp 1200w" sizes="(max-width: 860px) 100vw, 34rem" alt="Рулоны полотна в плёнке и багетные профили перед монтажом" width="1200" height="1589" loading="lazy" decoding="async">
+            <figcaption>Полотно и профиль к вашему монтажу, фото со склада</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · ДОКАЗАТЕЛЬСТВО: грязь и запах / чистый монтаж за один день -->
+    <section class="pair pair--sticky" id="montazh" data-v-act="flow" aria-label="Чистый монтаж">
+      <div class="pair__side pair__side--before dark">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--md">«После монтажа неделю отмывались»</h2>
+          <p class="v-body">Мебель не укрыта, обрезки и пыль по всей комнате, запах греющегося полотна. Работа закончилась – а уборка нет.</p>
+          <ul class="rows">
+            <li><h3>Мебель без укрытия</h3><p>Пыль оседает на всём, что осталось в комнате</p></li>
+            <li><h3>Мусор после бригады</h3><p>Обрезки плёнки и упаковка остаются вам</p></li>
+            <li><h3>Монтаж на два дня</h3><p>Комната стоит разобранной, жить нельзя</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pair__side pair__side--after">
+        <div class="pair__inner" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--md">Чистый монтаж за один день</h2>
+          <p class="v-body">Перед монтажом укрываем мебель и пол, греем и натягиваем полотно, устанавливаем светильники и люстру. В конце дня убираем за собой – <b>квартира остаётся жилой</b>.</p>
+          <figure class="pair__fig pair__fig--wide" data-v-reveal="left" data-v-reveal-at="0.2 0.5">
+            <img src="assets/clean.webp" srcset="assets/clean-800.webp 800w, assets/clean-1200.webp 1200w, assets/clean.webp 1920w" sizes="(max-width: 860px) 100vw, 34rem" alt="Комната после монтажа и уборки: ровный потолок с люстрой, инструмент собран" width="1920" height="1067" loading="lazy" decoding="async">
+            <figcaption>Комната в конце дня монтажа</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · ДОВЕРИЕ. Отзывов на карточке нет – секция отзывов и объектов удалена целиком. -->
+
+    <!-- 7 · ВЫБОР: кухня «до» слева (липнет), пакеты и расчёт справа -->
+    <section class="pair pair--sticky prices" id="pakety" data-v-act="flow" aria-label="Пакеты и цены">
+      <div class="pair__side pair__side--before dark">
+        <div class="prices__photo">
+          <img src="assets/kitchen-before.webp" srcset="assets/kitchen-before-800.webp 800w, assets/kitchen-before.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="Кухня до монтажа: старый потолок с пятнами и газовая труба по углу" width="1200" height="1589" loading="lazy" decoding="async">
+          <div class="prices__scrim" aria-hidden="true"></div>
+          <div class="prices__copy" data-v-in data-v-stagger="70">
+            <h2 class="v-display v-display--md">Было: кухня со старым потолком</h2>
+            <p class="v-body">Побелка с трещинами, труба по углу, один провод под свет. Отсюда и считаем.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pair__side pair__side--after">
+        <div class="pair__inner" data-v-in data-v-stagger="60">
+          <h2 class="v-display v-display--md">Пакеты и цены</h2>
+          <p class="v-body">Цена за м² полотна с монтажом в Ульяновске. Точную сумму называем после замера и фиксируем до начала работ. Световые линии, теневой профиль и многоуровневые потолки – по смете.</p>
+          <ul class="rows">
+            <li><h3>Эконом</h3><p>Классическое матовое полотно, багет, монтаж, обвод трубы</p><span class="price v-nums">200 ₽ / м²</span></li>
+            <li><h3>Стандарт</h3><p>Полотно классом выше, шире выбор фактур и цветов</p><span class="price v-nums">290 ₽ / м²</span></li>
+            <li><h3>Премиум</h3><p>Премиальные фактуры, теневой профиль, дизайн-подбор</p><span class="price v-nums">390 ₽ / м²</span></li>
+            <li><h3>Световые линии, парящий потолок</h3><p>Профиль и подсветка – по вашей комнате</p><span class="price v-nums">уточнить</span></li>
+          </ul>
+          <div class="example">
+            <p class="example__title">Пример расчёта</p>
+            <p class="example__text v-nums">Зал 18 м², пакет «Стандарт»: 18 × 290 = 5 220 ₽ за полотно с монтажом.</p>
+            <p class="pair__note">Люстра и светильники – по вашему выбору, установка входит в монтаж. Точную сумму называем после замера.</p>
+          </div>
+          <p class="pair__note"><b>Замер и смета бесплатно.</b> Монтаж – один день, уборка после себя.</p>
+          <a class="v-btn v-btn--ghost" href="https://wa.me/79677718818">Рассчитать потолок</a>
+          <figure class="pair__fig pair__fig--tall">
+            <img src="assets/kitchen-tall.webp" srcset="assets/kitchen-tall-800.webp 800w, assets/kitchen-tall.webp 1200w" sizes="(max-width: 860px) 100vw, 34rem" alt="Та же кухня после монтажа: ровный натяжной потолок со светильниками над столешницей" width="1200" height="1589" loading="lazy" decoding="async">
+            <figcaption>Та же кухня после монтажа</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · ДЕЙСТВИЕ: коллапс, «Стало» занимает весь экран -->
+    <section class="fin" id="raschet" data-v-act="pin" data-v-span="2.2" aria-label="Рассчитать потолок">
+      <div data-v-stage>
+        <div class="fin__before dark">
+          <div class="fin__img"><img src="assets/room-before.webp" srcset="assets/room-before-800.webp 800w, assets/room-before-1200.webp 1200w, assets/room-before.webp 1920w" sizes="100vw" alt="" width="1920" height="1067" loading="lazy" decoding="async"></div>
+          <div class="fin__scrim" aria-hidden="true"></div>
+          <div class="fin__copy" data-v-cue="0 0.4 0 0.28">
+            <h2 class="v-display v-display--md">Было: трещины, пятна, провода</h2>
+            <p class="v-lede">Осталось здесь.</p>
+          </div>
+        </div>
+        <div class="fin__after">
+          <div class="fin__img"><img src="assets/room-after.webp" srcset="assets/room-after-800.webp 800w, assets/room-after-1200.webp 1200w, assets/room-after.webp 1920w" sizes="100vw" alt="" width="1920" height="1067" loading="lazy" decoding="async"></div>
+          <div class="fin__scrim" aria-hidden="true"></div>
+          <div class="fin__copy" data-v-cue="0 2 0 0" data-v-rise="0">
+            <h2 class="v-display v-display--md">Стало: ровный потолок за один день</h2>
+            <p class="v-lede">Напишите в WhatsApp размеры комнаты – посчитаем пакет и назовём день монтажа.</p>
+            <a class="v-btn" href="https://wa.me/79677718818">Рассчитать потолок</a>
+            <div class="fin__meta">
+              <a class="fin__tel" href="tel:+79677718818">+7 967 771-88-18</a>
+              <p class="fin__msg"><a href="https://wa.me/79677718818" target="_blank" rel="noopener">WhatsApp</a></p>
+              <span>ул. Розы Люксембург, 30А, Ульяновск · до 20:00</span>
+            </div>
+          </div>
+          <footer class="foot">
+            <span>ЭкоСтиль · Ульяновск</span>
+            <span>Натяжные потолки: Эконом, Стандарт, Премиум</span>
+            <span class="foot__more">Замер и смета бесплатно · монтаж за один день</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  // На телефоне пины короче: hero и финал держатся 1,5 экрана вместо 2,2.
+  // data-v-span из CSS не поменять, поэтому правим атрибут до монтирования.
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('hero').setAttribute('data-v-span', '1.5');
+    document.getElementById('raschet').setAttribute('data-v-span', '1.5');
+  }
+  Vibe.mount(document.querySelector('.v-page'));
+
+  // Фирменный ход: делитель «было / стало» и есть шапка. На первом экране он стоит на 42%
+  // и по прокрутке уезжает к левому краю (комната «становится отремонтированной»), за один
+  // экран после сцены возвращается к 50%, стоит на границе колонок всех пар и снова уезжает
+  // к левому краю в финале. Точки на нём показывают, где мы в аргументе, и работают как якоря.
+  (function () {
+    var page = document.querySelector('.v-page');
+    var hero = document.getElementById('hero'), fin = document.getElementById('raschet');
+    var offerBtn = document.querySelector('#hero .v-btn');
+    var ticksEl = document.querySelector('.chrome__ticks'), labelsEl = document.querySelector('.chrome__labels');
+    var sticky = document.querySelector('.sticky-cta');
+    // секции берём из якорей точек; секцию, удалённую при сборке (data-slot-optional), пропускаем вместе с её точкой
+    var ticks = [], secs = [];
+    Array.prototype.forEach.call(ticksEl.children, function (a) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s) { ticks.push(a); secs.push(s); } else a.hidden = true;
+    });
+    ticks.forEach(function (a, i) {
+      a.addEventListener('click', function (e) { e.preventDefault(); secs[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    });
+    var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+    var sm = function (t) { return t * t * (3 - 2 * t); };
+    var pv = function (el) { return parseFloat(getComputedStyle(el).getPropertyValue('--v-p')) || 0; };
+    var lastDx = null, lastHx = null, lastN = -1, lastHid = null, raf = null;
+    function tick() {
+      raf = null;
+      var y = window.scrollY, vh = window.innerHeight, dx;
+      var hEnd = hero.offsetTop + hero.offsetHeight - vh;
+      // полоса «было» на первом экране: 42% → 0% к p = 0.85, обратно не возвращается
+      var hx = Math.round(42 * (1 - sm(clamp(pv(hero) / .85, 0, 1))) * 100) / 100;
+      if (hx !== lastHx) {
+        lastHx = hx; page.style.setProperty('--hx', hx + '%'); page.style.setProperty('--hxv', hx + 'vw'); page.style.setProperty('--hxn', hx);
+      }
+      if (y >= fin.offsetTop - vh) dx = 50 * (1 - clamp((pv(fin) - .12) / .6, 0, 1));
+      else if (y <= hEnd) dx = hx;
+      else dx = 50 * sm(clamp((y - hEnd) / vh, 0, 1));
+      dx = Math.round(dx * 100) / 100;
+      if (dx !== lastDx) {
+        lastDx = dx; page.style.setProperty('--dx', dx + '%'); page.style.setProperty('--dxv', dx + 'vw');
+      }
+      var edge = dx < 3;
+      ticksEl.classList.toggle('is-edge', edge); labelsEl.classList.toggle('is-edge', edge);
+      var n = -1, mid = y + vh * 0.5;
+      for (var i = 0; i < secs.length; i++) if (secs[i].offsetTop <= mid) n = i;
+      if (n !== lastN) {
+        lastN = n;
+        ticks.forEach(function (t, i) { t.classList.toggle('is-on', i <= n); t.classList.toggle('is-now', i === n); });
+      }
+      // липкая кнопка на телефоне: после того как сцена с кнопкой оффера ушла за верх экрана, до финала
+      var hid = offerBtn.getBoundingClientRect().bottom > 0 || n === secs.length - 1;
+      if (hid !== lastHid) { lastHid = hid; sticky.classList.toggle('is-hidden', hid); }
+    }
+    var ask = function () { if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    window.addEventListener('load', ask);
+    tick();
+  })();
+</script>
+</body>
+</html>
